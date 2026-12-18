@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>오에이사무기 | 복합기 렌탈·판매·AS</title>
+  <style>
+    :root {
+      --navy: #0b2545;
+      --blue: #0088ce;
+      --green: #2e8b57;
+      --red: #d9383a;
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #181f29;
+      --muted: #647082;
+      --border: #e2e7ef;
+      --tag-bg: #eef5fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] { display: none !important; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 7px 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .call-pill {
+      background: var(--red);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, #0b2545 0%, #113a6e 60%, #0077b6 100%);
+      color: #fff;
+      padding: 40px 0 44px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--navy);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* 4 Key Strengths (Onecopy style) */
+    .strengths {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .strength-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .strength-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .strength-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+    }
+
+    .strength-item .hash {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .strength-item strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .strength-item span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Section common */
+    section {
+      padding: 36px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sec-head .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 16px;
+      line-height: 1.55;
+    }
+
+    /* Brand filter chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip b {
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .chip.active b { color: rgba(255, 255, 255, 0.75); }
+
+    .chip:active { opacity: 0.85; }
+
+    /* Product Cards (Onecopy style) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .p-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .p-thumb {
+      background: #fff;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .p-badge.blue {
+      background: var(--blue);
+    }
+
+    .p-badge.refurb {
+      background: #4a5568;
+    }
+
+    .p-badge.bw {
+      background: var(--navy);
+    }
+
+    .p-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .p-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .p-price span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .p-was {
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .p-specs {
+      font-size: 0.78rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .p-feat {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .p-quota {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--tag-bg);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .p-quota div span { color: var(--muted); }
+
+    .p-quota div strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .p-btn {
+      display: block;
+      text-align: center;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .p-btn:active {
+      transform: scale(0.98);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 380px) {
+      .p-body { padding: 12px; }
+      .p-price { font-size: 1rem; }
+      .p-title { font-size: 0.9rem; }
+    }
+
+    /* Recent Cases & Consultations */
+    .split-board {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .split-board {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .board-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .board-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .board-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .board-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .board-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-done {
+      background: #e8f5ee;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .board-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .board-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Inquiry Form */
+    .inquiry-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .f-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .f-field input,
+    .f-field select,
+    .f-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fafbfd;
+      color: var(--text);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-btn:active { opacity: 0.85; }
+
+    .form-ok {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #e8f5ee;
+      color: #1d643f;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background: #101824;
+      color: rgba(255, 255, 255, 0.74);
+      padding: 32px 0 calc(32px + env(safe-area-inset-bottom));
+      font-size: 0.82rem;
+    }
+
+    footer strong {
+      display: block;
+      color: #fff;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">오에이사무기 · 디지털복합기 임대 · 판매 · 전산소모품 · 신속 AS 전문</div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="10,12 92,38 22,28" fill="#0088CE"/>
+          <polygon points="10,12 36,90 28,46" fill="#2E8B57"/>
+          <polygon points="92,38 36,90 54,54" fill="#0B2545"/>
+          <polygon points="34,34 62,43 40,66" fill="#FFFFFF"/>
+        </svg>
+        <span>오에이사무기</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#promo">프로모션</a>
+        <a href="#best">렌탈 기종</a>
+        <a href="#status">상담·설치 사례</a>
+        <a href="#inquiry">1:1 견적문의</a>
+      </nav>
+      <a href="tel:1600-1642" class="call-pill">렌탈문의 1600-1642</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-tag">하남 · 서울 · 수도권 빠른 설치 및 방문 AS</div>
+        <h1>부담 없는 복합기 렌탈,<br />오에이사무기가 딱 맞춰드립니다.</h1>
+        <p>캐논·삼성·신도리코·리코·제록스·코니카미놀타 A3 복합기 33종을 월 4만원대부터. 사용량에 맞춘 요금제와 빠른 현장 대응으로 사무실 업무를 편하게 만듭니다.</p>
+        <div class="hero-btns">
+          <a href="#inquiry" class="btn-white">1:1 맞춤 견적 받기</a>
+          <a href="tel:02-408-6915" class="btn-outline">전화 02-408-6915</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="strengths">
+      <div class="container">
+        <div class="strength-grid">
+          <div class="strength-item">
+            <span class="hash">#부담없는_시작</span>
+            <strong>설치비 · 등록비 무료</strong>
+            <span>초기 비용 없이 바로 설치</span>
+          </div>
+          <div class="strength-item">
+            <span class="hash">#신속한_출동</span>
+            <strong>수도권 당일 방문 AS</strong>
+            <span>원격 + 현장 빠른 장애 대응</span>
+          </div>
+          <div class="strength-item">
+            <span class="hash">#소모품_걱정끝</span>
+            <strong>정품 토너·드럼 관리</strong>
+            <span>떨어지기 전 미리 챙기는 케어</span>
+          </div>
+          <div class="strength-item">
+            <span class="hash">#맞춤_컨설팅</span>
+            <strong>업종별 최적 기종 추천</strong>
+            <span>학원·사무실·설계사무소 맞춤</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="promo">
+      <div class="container">
+        <div class="sec-head">
+          <h2>프로모션 렌탈 제품</h2>
+          <span class="note">2026년 12월 기준 · 3년 약정 · VAT 별도 시작가</span>
+        </div>
+
+        <div class="product-grid">
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3992.jpg" alt="캐논 iR C3322 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR C3322</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">인쇄 1,200dpi, Wi-Fi·모바일 인쇄</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR C3322">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3987.jpg" alt="캐논 iR-ADV DX C3922 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV DX C3922</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">1,200dpi 인쇄, 단면 분당 70매 스캔</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV DX C3922">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="삼성">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3967.jpg" alt="삼성 SL-X5230NR 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">삼성 SL-X5230NR</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 23매</div>
+                <div class="p-feat">1,200dpi, 쿼드코어 CPU</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="삼성 SL-X5230NR">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3988.jpg" alt="캐논 iR C3326 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR C3326</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 26매</div>
+                <div class="p-feat">인쇄 1,200dpi, 자동 양면 인쇄</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR C3326">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3999.jpg" alt="신도리코 D470 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D470</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 25매</div>
+                <div class="p-feat">1,200dpi, 최대 80ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D470">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3961.jpg" alt="신도리코 D320 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D320</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">1,800×600dpi, 최대 55ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D320">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/4029.jpg" alt="캐논 imageFORCE C3122 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3122</div>
+                <div class="p-price">월 65,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 76,500원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">10인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3122">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/4027.jpg" alt="캐논 imageFORCE C3022 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3022</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 65,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">Wi-Fi 기본, 양면 스캔 분당 120면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3022">이 기종 문의하기</a>
+            </div>
+          </article>
+        </div>
+        <p class="price-note">※ 위 요금은 3년 약정·VAT 별도 기준 시작가이며, 기본 매수·약정 기간·설치 지역에 따라 달라집니다. 프로모션 기간과 요금은 변동될 수 있어 정확한 조건은 상담 시 안내해 드립니다.</p>
+      </div>
+    </section>
+
+    <section id="best" style="padding-top: 8px;">
+      <div class="container">
+        <div class="sec-head">
+          <h2>전체 렌탈 기종</h2>
+          <span class="note" id="countNote">전체 33종 · 2026년 12월 기준</span>
+        </div>
+
+        <div class="chips" role="tablist" aria-label="브랜드별 기종 보기">
+          <button type="button" class="chip active" data-filter="all" data-label="전체" role="tab" aria-selected="true">전체 <b>33</b></button>
+          <button type="button" class="chip" data-filter="캐논" data-label="캐논" role="tab" aria-selected="false">캐논 <b>16</b></button>
+          <button type="button" class="chip" data-filter="신도리코" data-label="신도리코" role="tab" aria-selected="false">신도리코 <b>9</b></button>
+          <button type="button" class="chip" data-filter="삼성" data-label="삼성" role="tab" aria-selected="false">삼성 <b>3</b></button>
+          <button type="button" class="chip" data-filter="리코" data-label="리코" role="tab" aria-selected="false">리코 <b>2</b></button>
+          <button type="button" class="chip" data-filter="제록스" data-label="제록스" role="tab" aria-selected="false">제록스 <b>2</b></button>
+          <button type="button" class="chip" data-filter="코니카미놀타" data-label="코니카미놀타" role="tab" aria-selected="false">코니카미놀타 <b>1</b></button>
+        </div>
+
+        <div class="product-grid" id="allGrid">
+          <article class="p-card" data-brand="삼성">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/3968.jpg" alt="삼성 SL-X3220 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">삼성 SL-X3220</div>
+                <div class="p-price">월 40,000원 <span>부터</span></div>
+                
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">1,200dpi, 7인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="삼성 SL-X3220">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/3960.jpg" alt="신도리코 D410 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D410</div>
+                <div class="p-price">월 40,000원 <span>부터</span></div>
+                
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">컬러 스캔</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D410">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="코니카미놀타">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/3964.jpg" alt="코니카미놀타 BHC 224 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">코니카미놀타 BHC 224</div>
+                <div class="p-price">월 40,000원 <span>부터</span></div>
+                
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">500매 용지함 2단</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="코니카미놀타 BHC 224">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge refurb">중고·리퍼</span>
+              <img src="images/3958.jpg" alt="캐논 iR-ADV C3520 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV C3520</div>
+                <div class="p-price">월 40,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 60,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 20매</div>
+                <div class="p-feat">팩스 무상 장착(리뷰 이벤트)</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV C3520">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge bw">흑백 전용</span>
+              <img src="images/3900.jpg" alt="신도리코 N501 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 N501</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 60,000원</div>
+                <div class="p-specs">A3 · 흑백 · 분당 28매</div>
+                <div class="p-feat">컬러 스캔 분당 45매, 250GB HDD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 N501">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/3962.jpg" alt="신도리코 D420 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D420</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 60,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 25매</div>
+                <div class="p-feat">인쇄 1,200dpi, 컬러 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D420">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge bw">흑백 전용</span>
+              <img src="images/4021.jpg" alt="캐논 iR 2925 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR 2925</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 65,000원</div>
+                <div class="p-specs">A3 · 흑백 · 분당 25매</div>
+                <div class="p-feat">7인치 컬러 터치 화면, 스캔 분당 최대 35매</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR 2925">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="삼성">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3967.jpg" alt="삼성 SL-X5230NR 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">삼성 SL-X5230NR</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 23매</div>
+                <div class="p-feat">1,200dpi, 쿼드코어 CPU</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="삼성 SL-X5230NR">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3961.jpg" alt="신도리코 D320 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D320</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">1,800×600dpi, 최대 55ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D320">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3992.jpg" alt="캐논 iR C3322 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR C3322</div>
+                <div class="p-price">월 50,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">인쇄 1,200dpi, Wi-Fi·모바일 인쇄</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR C3322">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge bw">흑백 전용</span>
+              <img src="images/4022.jpg" alt="캐논 iR 2930 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR 2930</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 흑백 · 분당 30매</div>
+                <div class="p-feat">7인치 컬러 터치 화면, 스캔 분당 최대 35매</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR 2930">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              
+              <img src="images/4018.jpg" alt="신도리코 D321 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D321</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 75,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 26매</div>
+                <div class="p-feat">인쇄 1,800×600dpi, 최대 55ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D321">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3988.jpg" alt="캐논 iR C3326 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR C3326</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 26매</div>
+                <div class="p-feat">인쇄 1,200dpi, 자동 양면 인쇄</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR C3326">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/3963.jpg" alt="신도리코 D450 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D450</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 70,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 25매</div>
+                <div class="p-feat">인쇄 1,200dpi, 10.1인치 터치 화면, 250GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D450">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/4027.jpg" alt="캐논 imageFORCE C3022 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3022</div>
+                <div class="p-price">월 55,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 65,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">Wi-Fi 기본, 양면 스캔 분당 120면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3022">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="삼성">
+            <div class="p-thumb">
+              
+              <img src="images/4015.jpg" alt="삼성 SL-X5280NR 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">삼성 SL-X5280NR</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 28매</div>
+                <div class="p-feat">인쇄 1,200dpi, 쿼드코어 CPU</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="삼성 SL-X5280NR">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              
+              <img src="images/4028.jpg" alt="캐논 imageFORCE C3026 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3026</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 71,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 26매</div>
+                <div class="p-feat">Wi-Fi 기본, 양면 스캔 분당 120면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3026">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="리코">
+            <div class="p-thumb">
+              
+              <img src="images/4019.jpg" alt="리코 IM C2510 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">리코 IM C2510</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 25매</div>
+                <div class="p-feat">인쇄 1,200dpi, 10.1인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="리코 IM C2510">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3999.jpg" alt="신도리코 D470 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D470</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 25매</div>
+                <div class="p-feat">1,200dpi, 최대 80ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D470">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/3987.jpg" alt="캐논 iR-ADV DX C3922 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV DX C3922</div>
+                <div class="p-price">월 60,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 80,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">1,200dpi 인쇄, 단면 분당 70매 스캔</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV DX C3922">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge">프로모션</span>
+              <img src="images/4029.jpg" alt="캐논 imageFORCE C3122 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3122</div>
+                <div class="p-price">월 65,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 76,500원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 22매</div>
+                <div class="p-feat">10인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3122">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              
+              <img src="images/3989.jpg" alt="캐논 iR-ADV DX C3926 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV DX C3926</div>
+                <div class="p-price">월 70,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 90,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 26매</div>
+                <div class="p-feat">10.1인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV DX C3926">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="제록스">
+            <div class="p-thumb">
+              
+              <img src="images/3970.jpg" alt="제록스 Apeos C2560 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">제록스 Apeos C2560</div>
+                <div class="p-price">월 70,000원 <span>부터</span></div>
+                
+                <div class="p-specs">A3 · 컬러 · 분당 25매</div>
+                <div class="p-feat">인쇄 1,200×2,400dpi, 스캔 분당 55매</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="제록스 Apeos C2560">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              
+              <img src="images/4030.jpg" alt="캐논 imageFORCE C3126 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3126</div>
+                <div class="p-price">월 75,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 88,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 26매</div>
+                <div class="p-feat">10인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3126">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="리코">
+            <div class="p-thumb">
+              
+              <img src="images/4020.jpg" alt="리코 IM C3010 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">리코 IM C3010</div>
+                <div class="p-price">월 80,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 110,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 30매</div>
+                <div class="p-feat">인쇄 1,200dpi, 10.1인치 터치 화면, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="리코 IM C3010">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              
+              <img src="images/4016.jpg" alt="신도리코 D471 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D471</div>
+                <div class="p-price">월 80,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 100,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 30매</div>
+                <div class="p-feat">인쇄 1,200dpi, 최대 80ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D471">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              
+              <img src="images/4014.jpg" alt="캐논 iR-ADV DX C3930 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV DX C3930</div>
+                <div class="p-price">월 90,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 110,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 30매</div>
+                <div class="p-feat">10.1인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV DX C3930">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              
+              <img src="images/4031.jpg" alt="캐논 imageFORCE C3130 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3130</div>
+                <div class="p-price">월 95,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 112,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 30매</div>
+                <div class="p-feat">10인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3130">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="신도리코">
+            <div class="p-thumb">
+              
+              <img src="images/4017.jpg" alt="신도리코 D472 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">신도리코 D472</div>
+                <div class="p-price">월 100,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 120,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 36매</div>
+                <div class="p-feat">인쇄 1,200dpi, 최대 80ipm 스캔, 256GB SSD</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="신도리코 D472">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              
+              <img src="images/4032.jpg" alt="캐논 imageFORCE C3135 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 imageFORCE C3135</div>
+                <div class="p-price">월 115,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 135,000원</div>
+                <div class="p-specs">A3 · 컬러 · 분당 35매</div>
+                <div class="p-feat">10인치 터치 화면</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 imageFORCE C3135">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/4023.jpg" alt="캐논 iR-ADV C5750 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV C5750</div>
+                <div class="p-price">월 130,000원 <span>부터</span></div>
+                
+                <div class="p-specs">A3 · 컬러 · 분당 50매</div>
+                <div class="p-feat">팩스·일반 피니셔 무상</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV C5750">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="캐논">
+            <div class="p-thumb">
+              <span class="p-badge refurb">리퍼</span>
+              <img src="images/4000.jpg" alt="캐논 iR-ADV DX 6765 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">캐논 iR-ADV DX 6765</div>
+                <div class="p-price">월 150,000원 <span>부터</span></div>
+                <div class="p-was">소비자가 210,000원</div>
+                <div class="p-specs">A3 · 흑백 · 분당 65매</div>
+                <div class="p-feat">스캔 분당 135매, 일반 피니셔 무상 장착</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="캐논 iR-ADV DX 6765">이 기종 문의하기</a>
+            </div>
+          </article>
+          <article class="p-card" data-brand="제록스">
+            <div class="p-thumb">
+              
+              <img src="images/3971.jpg" alt="제록스 Apeos C3070 제품 사진" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-body">
+              <div>
+                <div class="p-title">제록스 Apeos C3070</div>
+                <div class="p-price">월 160,000원 <span>부터</span></div>
+                
+                <div class="p-specs">A3 · 컬러 · 분당 30매</div>
+                <div class="p-feat">인쇄 1,200×2,400dpi, 스캔 분당 80매</div>
+                <div class="p-quota">
+                  <div><span>약정 기간</span><strong>3년</strong></div>
+                  <div><span>설치비</span><strong>무료</strong></div>
+                </div>
+              </div>
+              <a href="#inquiry" class="p-btn" data-model="제록스 Apeos C3070">이 기종 문의하기</a>
+            </div>
+          </article>
+        </div>
+        <p class="price-note">※ 표시 요금은 3년 약정·VAT 별도 기준 시작가(월 요금)입니다. 리퍼·중고 기종은 점검·정비 완료 제품이며 상태에 따라 재고가 달라질 수 있습니다. 기종·기본 매수·설치 지역을 알려주시면 맞춤 견적을 안내해 드립니다.</p>
+      </div>
+    </section>
+
+    <section id="status" style="padding-top: 8px;">
+      <div class="container">
+        <div class="split-board">
+          <div class="board-box">
+            <h3>1:1 맞춤상담 현황 (예시)</h3>
+            <ul class="board-list">
+              <li><span class="status-done">완료</span><span class="board-text">사무실 컬러 복합기 렌탈 견적 문의</span><span class="board-date">김**님</span></li>
+              <li><span class="status-done">완료</span><span class="board-text">학원용 A3 흑백·컬러 복합기 추천 요청</span><span class="board-date">박**님</span></li>
+              <li><span class="status-done">완료</span><span class="board-text">하남 미사 사무실 2대 동시 설치 상담</span><span class="board-date">이**님</span></li>
+              <li><span class="status-done">완료</span><span class="board-text">기존 기기 반환 및 고속기 교체 문의</span><span class="board-date">최**님</span></li>
+            </ul>
+          </div>
+
+          <div class="board-box">
+            <h3>최근 설치 · 관리 사례 (예시)</h3>
+            <ul class="board-list">
+              <li><span class="status-done">설치</span><span class="board-text">하남시 지식산업센터 캐논 iR C3926 설치</span><span class="board-date">최근</span></li>
+              <li><span class="status-done">설치</span><span class="board-text">송파구 세무법인 캐논 iR ADV C5750</span><span class="board-date">최근</span></li>
+              <li><span class="status-done">AS</span><span class="board-text">강동구 영어학원 소모품 교체 및 정기점검</span><span class="board-date">최근</span></li>
+              <li><span class="status-done">설치</span><span class="board-text">구리시 디자인사무실 컬러레이저 납품</span><span class="board-date">최근</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inquiry" style="padding-top: 8px;">
+      <div class="container">
+        <div class="inquiry-wrap">
+          <div class="sec-head" style="margin-bottom: 6px;">
+            <h2>간편 1:1 견적 · AS 문의</h2>
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);">전화(1600-1642 / 02-408-6915 / 정판기 010-4623-8400) · 메일(oa-office@naver.com) 또는 아래 양식으로 문의해 주세요.</p>
+
+          <form id="inquiryForm">
+            <div class="form-grid">
+              <div class="f-field">
+                <label for="inqType">문의 구분</label>
+                <select id="inqType">
+                  <option>복합기 렌탈 견적</option>
+                  <option>기기 구매 · 설치</option>
+                  <option>AS · 정기점검 요청</option>
+                  <option>전산소모품 주문</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="company">업체명 / 성함</label>
+                <input id="company" type="text" placeholder="예: (주)하남상사 홍길동" required />
+              </div>
+              <div class="f-field">
+                <label for="phone">연락처</label>
+                <input id="phone" type="tel" placeholder="예: 010-1234-5678" required />
+              </div>
+              <div class="f-field">
+                <label for="region">설치 지역</label>
+                <input id="region" type="text" placeholder="예: 경기 하남시 / 서울 송파구" />
+              </div>
+              <div class="f-field form-full">
+                <label for="memo">문의 내용</label>
+                <textarea id="memo" rows="3" placeholder="원하시는 기종이나 월 출력량, AS 증상을 적어주세요."></textarea>
+              </div>
+              <div class="form-full">
+                <button type="submit" class="submit-btn">무료 견적 · 상담 신청하기</button>
+              </div>
+            </div>
+            <div class="form-ok" id="formOk">
+              문의 내용이 접수되었습니다. 더 빠른 상담은 전화 1600-1642 또는 정판기 010-4623-8400으로 연락 주세요.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>오에이사무기</strong>
+      <p>대표자: 김경원 외 1명 | 사업자등록번호: 215-23-47926 | 업태/종목: 복합기임대판매</p>
+      <p>주소: 경기도 하남시 신우실로 100, 424호</p>
+      <p>대표전화: 1600-1642 / 02-408-6915 | 담당자: 정판기 010-4623-8400</p>
+      <p>이메일: oa-office@naver.com</p>
+    </div>
+  </footer>
+
+  <script>
+    // 브랜드 필터
+    (function () {
+      var chips = document.querySelectorAll('.chip');
+      var cards = document.querySelectorAll('#allGrid .p-card');
+      var countNote = document.getElementById('countNote');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.classList.remove('active');
+            c.setAttribute('aria-selected', 'false');
+          });
+          chip.classList.add('active');
+          chip.setAttribute('aria-selected', 'true');
+          var f = chip.dataset.filter;
+          var n = 0;
+          cards.forEach(function (card) {
+            var show = (f === 'all' || card.dataset.brand === f);
+            card.hidden = !show;
+            if (show) n++;
+          });
+          countNote.textContent = (f === 'all' ? '전체 ' : chip.dataset.label + ' ') + n + '종 · 2026년 12월 기준';
+        });
+      });
+    })();
+
+    // 기종 문의 버튼 → 문의 내용 자동 입력
+    (function () {
+      document.querySelectorAll('.p-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var memo = document.getElementById('memo');
+          var model = btn.dataset.model || '';
+          memo.value = model + ' 렌탈 견적을 문의드립니다.' + (memo.value ? ' ' + memo.value : '');
+          var sel = document.getElementById('inqType');
+          if (sel) sel.value = '복합기 렌탈 견적';
+        });
+      });
+    })();
+
+    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
